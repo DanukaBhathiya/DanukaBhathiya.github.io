@@ -1099,3 +1099,169 @@ h2 {
     animation: none;
   }
 }
+
+/* Depth and motion for the portfolio's 3D hero and interactive cards. */
+.hero {
+  perspective: 1500px;
+}
+
+.hero-copy {
+  transform: translate3d(var(--copy-x, 0px), var(--copy-y, 0px), 0);
+  transition: transform 0.35s ease-out;
+}
+
+.portrait {
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.portrait::before,
+.portrait::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.portrait::before {
+  width: 13rem;
+  aspect-ratio: 1;
+  top: 3%;
+  right: -13%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), transparent 3%),
+    radial-gradient(circle at 38% 35%, rgba(110, 231, 255, 0.72), rgba(110, 231, 255, 0.08) 38%, transparent 68%);
+  filter: blur(1px) drop-shadow(0 0 34px rgba(110, 231, 255, 0.3));
+  animation: planet-float 8s ease-in-out infinite;
+}
+
+.portrait::after {
+  width: 125%;
+  height: 29%;
+  top: 37%;
+  left: -12%;
+  border: 1px solid rgba(167, 139, 250, 0.62);
+  box-shadow: 0 0 22px rgba(167, 139, 250, 0.16), inset 0 0 16px rgba(110, 231, 255, 0.1);
+  transform: rotateX(68deg) rotateZ(-24deg) translateZ(34px);
+  animation: orbit-turn 18s linear infinite;
+}
+
+.portrait-frame {
+  transform-style: preserve-3d;
+  transform: rotateY(var(--portrait-y, 0deg)) rotateX(var(--portrait-x, 0deg));
+  animation: portrait-hover 7s ease-in-out infinite;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.portrait-frame img {
+  transform: translateZ(18px) scale(0.97);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+}
+
+.portrait-frame::before {
+  transform: translateZ(-16px) rotate(3deg);
+}
+
+.portrait-frame::after {
+  transform: translateZ(42px);
+}
+
+.tech-float {
+  position: absolute;
+  z-index: 3;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.8rem;
+  background: rgba(10, 13, 22, 0.76);
+  color: var(--ivory);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  animation: badge-float 5s ease-in-out infinite;
+}
+
+.tech-float-java {
+  top: 12%;
+  left: -13%;
+  color: #ffb68e;
+}
+
+.tech-float-spring {
+  right: -12%;
+  bottom: 19%;
+  color: #9df5bd;
+  animation-delay: -1.7s;
+}
+
+.tech-float-cloud {
+  left: -8%;
+  bottom: 5%;
+  color: var(--cyan);
+  animation-delay: -3.1s;
+}
+
+.skill-grid article,
+.job,
+.project-list a,
+.contact-list a {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.skill-grid article:hover,
+.job:hover,
+.project-list a:hover,
+.contact-list a:hover {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-5px) translateZ(8px);
+}
+
+@keyframes portrait-hover {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+@keyframes planet-float {
+  0%, 100% { transform: translate3d(0, 0, -25px) scale(0.94); }
+  50% { transform: translate3d(-10px, -16px, 5px) scale(1.04); }
+}
+
+@keyframes orbit-turn {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@keyframes badge-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@media (max-width: 980px) {
+  .portrait::before { right: -5%; }
+  .tech-float-java { left: -6%; }
+  .tech-float-spring { right: -4%; }
+  .tech-float-cloud { left: -2%; }
+}
+
+@media (max-width: 520px) {
+  .portrait::before { width: 9rem; right: -3%; }
+  .portrait::after { width: 112%; left: -6%; }
+  .tech-float { padding: 0.42rem 0.58rem; font-size: 0.62rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .portrait-frame,
+  .portrait::before,
+  .portrait::after,
+  .tech-float {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
